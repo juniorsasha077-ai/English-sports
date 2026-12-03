@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алфавит физической культуры</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: linear-gradient(145deg, #1e2b3c 0%, #0f1a26 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 30px 30px 40px;
+            box-shadow: 0 25px 40px -10px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #eef5ff;
+            text-shadow: 0 4px 12px #3b8cff, 0 0 20px rgba(59, 140, 255, 0.5);
+            margin-bottom: 15px;
+            word-break: break-word;
+        }
+
+        .subhead {
+            text-align: center;
+            color: #a8c8ff;
+            font-weight: 400;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        /* Сетка букв */
+        .alphabet {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 35px;
+            padding: 8px 0;
+        }
+
+        .letter-btn {
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: #1f3347;
+            color: #d4e6ff;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #0a121c, 0 10px 18px rgba(0, 0, 0, 0.5);
+            transition: all 0.07s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+            font-family: inherit;
+            border: 1px solid #3a5e7e;
+            transform: translateY(0);
+            user-select: none;
+        }
+
+        .letter-btn:hover {
+            background: #274b66;
+            color: #ffffff;
+            box-shadow: 0 8px 0 #09131e, 0 12px 22px rgba(0, 0, 0, 0.6);
+            transform: translateY(-2px);
+            border-color: #5b9bd5;
+        }
+
+        .letter-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #0a121c, 0 10px 18px rgba(0, 0, 0, 0.5);
+        }
+
+        .letter-btn.active {
+            background: #3b8cff;
+            color: #0a1a2c;
+            box-shadow: 0 0 0 3px #b0d4ff, 0 8px 0 #0a2540, 0 10px 20px black;
+            border-color: white;
+        }
+
+        /* Панель со словами */
+        .words-panel {
+            background: rgba(10, 22, 36, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 30px 25px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7), 0 12px 28px -8px black;
+            border: 1px solid #2c4d6b;
+            min-height: 300px;
+        }
+
+        .letter-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #9ac7ff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px dashed #3b8cff;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px black;
+        }
+
+        .words-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 10px;
+        }
+
+        .word-card {
+            background: linear-gradient(135deg, #162b3f, #0e1e2e);
+            padding: 16px 22px;
+            border-radius: 24px;
+            border-left: 8px solid #3b8cff;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: 0.15s ease;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .word-card:hover {
+            border-left-color: #ffb347;
+            background: #1f3a52;
+            transform: translateX(6px);
+        }
+
+        .word-term {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #f0f9ff;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .word-term span {
+            font-size: 1rem;
+            font-weight: 300;
+            color: #aac9f0;
+            background: #0b1b2b;
+            padding: 4px 12px;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+        }
+
+        .word-desc {
+            font-size: 1.1rem;
+            color: #c2d9f0;
+            line-height: 1.5;
+            padding-left: 4px;
+            border-left: 2px solid rgba(59, 140, 255, 0.3);
+            padding-left: 16px;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #9bb6d4;
+            font-size: 1.3rem;
+            padding: 50px 20px;
+            font-style: italic;
+            background: #0b1a2b;
+            border-radius: 30px;
+            border: 1px dashed #3b6d9c;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Адаптив */
+        @media (max-width: 700px) {
+            .container {
+                padding: 20px 15px 30px;
+                border-radius: 30px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .letter-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 1.5rem;
+                border-radius: 16px;
+            }
+
+            .word-term {
+                font-size: 1.3rem;
+                flex-wrap: wrap;
+            }
+
+            .word-desc {
+                font-size: 1rem;
+            }
+
+            .letter-title {
+                font-size: 1.7rem;
+            }
+
+            .words-panel {
+                padding: 20px 15px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .letter-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 1.3rem;
+                border-radius: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🏋️ Физическая культура</h1>
+    <div class="subhead">английский алфавит · спортивные термины</div>
+
+    <!-- Кнопки букв (A-Z) -->
+    <div class="alphabet" id="alphabetContainer"></div>
+
+    <!-- Панель с словами -->
+    <div class="words-panel" id="wordsPanel">
+        <div class="empty-message">⚡ Нажми на любую букву, чтобы увидеть слова</div>
+    </div>
+</div>
+
+<script>
+    // Словарь: буква -> массив слов с определениями по теме физической культуры и спорта.
+    const wordsByLetter = {
+        A: [
+            { term: "Athletics", desc: "Лёгкая атлетика — вид спорта, объединяющий бег, прыжки, метания." },
+            { term: "Aerobics", desc: "Аэробика — ритмическая гимнастика под музыку для укрепления сердечно-сосудистой системы." },
+            { term: "Agility", desc: "Ловкость, способность быстро менять направление движения." }
+        ],
+        B: [
+            { term: "Basketball", desc: "Баскетбол — командная игра с мячом и кольцом." },
+            { term: "Bodybuilding", desc: "Бодибилдинг — процесс развития мускулатуры через силовые тренировки." },
+            { term: "Balance", desc: "Баланс, равновесие — важное качество для гимнастов и фигуристов." }
+        ],
+        C: [
+            { term: "Cycling", desc: "Велоспорт — передвижение на велосипеде, вид спорта и активный отдых." },
+            { term: "Cardio", desc: "Кардиотренировка — упражнения для укрепления сердца и лёгких." },
+            { term: "Coordination", desc: "Координация — согласованность движений частей тела." }
+        ],
+        D: [
+            { term: "Dumbbell", desc: "Гантель — спортивный снаряд для силовых упражнений." },
+            { term: "Dribbling", desc: "Ведение мяча (в баскетболе, футболе)." },
+            { term: "Doping", desc: "Допинг — запрещённые стимулирующие вещества в спорте." }
+        ],
+        E: [
+            { term: "Endurance", desc: "Выносливость — способность долго выполнять физическую работу." },
+            { term: "Exercise", desc: "Упражнение — целенаправленное двигательное действие." },
+            { term: "Equipment", desc: "Спортивный инвентарь, оборудование." }
+        ],
+        F: [
+            { term: "Football", desc: "Футбол — самая популярная командная игра с мячом." },
+            { term: "Flexibility", desc: "Гибкость — способность выполнять движения с большой амплитудой." },
+            { term: "Fitness", desc: "Фитнес — общая физическая подготовленность, оздоровительная методика." }
+        ],
+        G: [
+            { term: "Gymnastics", desc: "Гимнастика — система физических упражнений, вид спорта." },
+            { term: "Goal", desc: "Гол, цель — попадание мяча в ворота; также цель в тренировке." },
+            { term: "Grip", desc: "Хват — способ удержания спортивного снаряда." }
+        ],
+        H: [
+            { term: "Handball", desc: "Гандбол — командная игра с мячом руками." },
+            { term: "Hurdles", desc: "Барьерный бег, препятствия." },
+            { term: "Hydration", desc: "Питьевой режим во время тренировок." }
+        ],
+        I: [
+            { term: "Ice hockey", desc: "Хоккей на льду — командная игра с шайбой." },
+            { term: "Injury", desc: "Травма, повреждение при занятиях спортом." },
+            { term: "Intensity", desc: "Интенсивность нагрузки." }
+        ],
+        J: [
+            { term: "Jogging", desc: "Бег трусцой — оздоровительный бег в умеренном темпе." },
+            { term: "Javelin", desc: "Метание копья (лёгкая атлетика)." },
+            { term: "Jump rope", desc: "Скакалка, прыжки через скакалку." }
+        ],
+        K: [
+            { term: "Karate", desc: "Каратэ — японское боевое искусство." },
+            { term: "Kickboxing", desc: "Кикбоксинг — боевое искусство с ударами руками и ногами." },
+            { term: "Knee pad", desc: "Наколенник, защита колена." }
+        ],
+        L: [
+            { term: "Lunges", desc: "Выпады — упражнение для ног и ягодиц." },
+            { term: "Lifting", desc: "Поднятие тяжестей (тяжёлая атлетика)." },
+            { term: "Ligament", desc: "Связка — соединительная ткань в суставах." }
+        ],
+        M: [
+            { term: "Marathon", desc: "Марафон — бег на дистанцию 42,195 км." },
+            { term: "Muscle", desc: "Мышца — орган, обеспечивающий движение." },
+            { term: "Massage", desc: "Массаж — метод восстановления и расслабления мышц." }
+        ],
+        N: [
+            { term: "Nutrition", desc: "Питание — важная часть спортивного режима." },
+            { term: "Net", desc: "Сетка (в теннисе, волейболе)." },
+            { term: "Nike", desc: "Всемирно известный бренд спортивной одежды (пример)." }
+        ],
+        O: [
+            { term: "Olympics", desc: "Олимпийские игры — крупнейшие международные соревнования." },
+            { term: "Outdoor", desc: "Занятия на открытом воздухе." },
+            { term: "Overload", desc: "Перегрузка, принцип прогрессивной нагрузки." }
+        ],
+        P: [
+            { term: "Push-up", desc: "Отжимание — упражнение для мышц груди и рук." },
+            { term: "Plank", desc: "Планка — статическое упражнение для мышц кора." },
+            { term: "Physiotherapy", desc: "Физиотерапия — восстановительное лечение." }
+        ],
+        Q: [
+            { term: "Quickness", desc: "Быстрота, скорость реакции." },
+            { term: "Quads", desc: "Четырёхглавая мышца бедра (квадрицепс)." },
+            { term: "Qualification", desc: "Квалификация, отборочные соревнования." }
+        ],
+        R: [
+            { term: "Running", desc: "Бег — одно из основных циклических упражнений." },
+            { term: "Referee", desc: "Судья, арбитр в спортивных играх." },
+            { term: "Recovery", desc: "Восстановление после тренировок." }
+        ],
+        S: [
+            { term: "Swimming", desc: "Плавание — вид спорта и навык передвижения в воде." },
+            { term: "Stretching", desc: "Растяжка — упражнения для гибкости." },
+            { term: "Skiing", desc: "Лыжный спорт." }
+        ],
+        T: [
+            { term: "Tennis", desc: "Теннис — игра с мячом и ракеткой." },
+            { term: "Training", desc: "Тренировка — процесс развития физических качеств." },
+            { term: "Treadmill", desc: "Беговая дорожка." }
+        ],
+        U: [
+            { term: "Umpire", desc: "Судья (в некоторых видах спорта, например, в бейсболе)." },
+            { term: "Underwater", desc: "Подводный (подводное плавание)." },
+            { term: "Upright", desc: "Прямая осанка (правильное положение тела)." }
+        ],
+        V: [
+            { term: "Volleyball", desc: "Волейбол — командная игра с мячом через сетку." },
+            { term: "VO2 max", desc: "Максимальное потребление кислорода — показатель выносливости." },
+            { term: "Velocity", desc: "Скорость движения." }
+        ],
+        W: [
+            { term: "Weightlifting", desc: "Тяжёлая атлетика — поднятие штанги." },
+            { term: "Warm-up", desc: "Разминка — подготовка тела к нагрузке." },
+            { term: "Wrestling", desc: "Борьба — единоборство." }
+        ],
+        X: [
+            { term: "X-trainer", desc: "Кросс-тренажёр (эллиптический)." },
+            { term: "Xiphoid process", desc: "Мечевидный отросток (анатомия, влияет на дыхание)." },
+            { term: "X-country", desc: "Кросс-кантри — бег по пересечённой местности." }
+        ],
+        Y: [
+            { term: "Yoga", desc: "Йога — система физических и психических практик." },
+            { term: "Yellow card", desc: "Жёлтая карточка — предупреждение в спорте." },
+            { term: "Yard", desc: "Ярд — единица измерения дистанции (спорт)." }
+        ],
+        Z: [
+            { term: "Zumba", desc: "Зумба — танцевальная фитнес-программа." },
+            { term: "Zone", desc: "Зона (например, зона пульса, зона защиты)." },
+            { term: "Zig-zag", desc: "Зигзагообразное движение (упражнения)." }
+        ]
+    };
+
+    // Латинский алфавит
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+    const alphabetContainer = document.getElementById('alphabetContainer');
+    const wordsPanel = document.getElementById('wordsPanel');
+
+    // Переменная для отслеживания активной буквы
+    let activeLetter = null;
+
+    // Функция для отображения слов выбранной буквы
+    function showWords(letter) {
+        // Если нет слов для этой буквы – показываем заглушку (но у нас все заполнены)
+        const words = wordsByLetter[letter] || [];
+
+        // Формируем HTML
+        let html = `<div class="letter-title">${letter}</div>`;
+
+        if (words.length === 0) {
+            html += `<div class="empty-message">😕 Пока нет слов на букву ${letter}</div>`;
+        } else {
+            html += `<div class="words-grid">`;
+            words.forEach(item => {
+                html += `
+                    <div class="word-card">
+                        <div class="word-term">
+                            ${item.term}
+                            <span>${letter}</span>
+                        </div>
+                        <div class="word-desc">${item.desc}</div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+        }
+
+        wordsPanel.innerHTML = html;
+
+        // Управление активным классом кнопок
+        const allButtons = document.querySelectorAll('.letter-btn');
+        allButtons.forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.dataset.letter === letter) {
+                btn.classList.add('active');
+            }
+        });
+    }
+
+    // Создаём кнопки для каждой буквы
+    alphabet.forEach(letter => {
+        const btn = document.createElement('button');
+        btn.classList.add('letter-btn');
+        btn.textContent = letter;
+        btn.dataset.letter = letter;
+        btn.setAttribute('aria-label', `Буква ${letter}`);
+
+        btn.addEventListener('click', () => {
+            // Если нажата та же буква – ничего не меняем (но можно и перезагрузить, оставим без изменений)
+            if (activeLetter === letter) {
+                // Можно просто подсветить заново? Необязательно.
+                // Но для порядка можно просто ничего не делать, либо перерисовать.
+                // showWords(letter); // если хотим обновить, не меняя визуально.
+                // Оставим так: ничего страшного, просто останется активной.
+                return;
+            }
+            activeLetter = letter;
+            showWords(letter);
+        });
+
+        alphabetContainer.appendChild(btn);
+    });
+
+    // Опционально: при загрузке можно показать первую букву A для наглядности,
+    // но по заданию «заходи на каждую букву» — пусть будет пусто до клика.
+    // Однако можно добавить небольшую подсказку — уже есть empty-message.
+    // Если хотим, чтобы при загрузке ничего не было выбрано, оставляем как есть.
+    // Но для лучшего UX можно выделить букву A при старте и показать слова? 
+    // В задании: "заходь на каждую букву и там слова на эту букву", т.е. пользователь кликает.
+    // Оставим пустую панель с призывом.
+
+    // Также добавим эффект, что при клике на букву панель обновляется.
+
+    // Можно добавить анимацию для кнопок при клике - уже active класс.
+    // Для доступности: если буква не выбрана, ничего не показываем.
+
+    // Проверим: если пользователь хочет видеть слова после нажатия — работает.
+    // Можем добавить "сброс" активной буквы, но не требуется.
+    // Добавим маленькую фичу: при повторном клике на активную букву ничего не меняем (уже есть return).
+    // Если же нужно, чтобы можно было снять выделение, можно сделать toggle, но это не обязательно.
+    // Оставим как есть, чтобы всегда была выбрана одна буква и показаны слова.
+
+    // Инициализация: ничего не показываем кроме заглушки (уже есть в HTML).
+    // Но activeLetter = null.
+    // Если хотим запомнить первую букву? Нет, пусть пользователь сам кликает.
+
+    // Дополнительно: при двойном клике на другую букву - переключение.
+
+    // Всё готово.
+</script>
+</body>
+</html>
